@@ -37,7 +37,6 @@ outputs:
         - click >=7.0
         - h11 >=0.8
         - python >=${{ python_min }}
-        - typing_extensions >=4.0
     tests:
       - python:
           imports: uvicorn
@@ -60,8 +59,8 @@ outputs:
       run:
         - __${{ noarch_platform }}
         - ${{ pin_subpackage("uvicorn", exact=True) }}
-        - websockets >=10.4
-        - httptools >=0.6.3
+        - websockets >=13.0
+        - httptools >=0.8.0
         - watchfiles >=0.20
         - python-dotenv >=0.13
         - pyyaml >=5.1
