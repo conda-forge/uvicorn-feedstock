@@ -3,7 +3,6 @@ schema_version: 1
 
 context:
   version: "0.57.0"
-  python_check_max: "3.14"
 
 recipe:
   name: uvicorn
@@ -43,7 +42,7 @@ outputs:
           pip_check: true
           python_version:
             - ${{ python_min }}.*
-            - ${{ python_check_max }}.*
+            - "*"
       - requirements:
           run:
             - pip
@@ -75,7 +74,18 @@ outputs:
           pip_check: true
           python_version:
             - ${{ python_min }}.*
-            - ${{ python_check_max }}.*
+            - "*"
+      - script:
+          interpreter: python
+          content: |
+            # loads the default http/ws/loop implementations from the extras;
+            # fails if e.g. websockets is too old (no websockets.server.ServerProtocol)
+            import uvicorn
+
+            async def app(scope, receive, send):
+                pass
+
+            uvicorn.Config(app, log_config=None).load()
 
 about:
   license: BSD-3-Clause
